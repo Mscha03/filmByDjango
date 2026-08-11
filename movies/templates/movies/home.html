@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>لیست فیلم‌ها (نسخه‌ی سرور-رندر جنگو)</title>
+    <style>
+        body { font-family: Tahoma, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 16px; }
+        h1 { font-size: 20px; }
+        .notice { background: #fff3cd; padding: 10px 14px; border-radius: 6px; margin-bottom: 20px; font-size: 14px; }
+        ul { list-style: none; padding: 0; }
+        li { border-bottom: 1px solid #ddd; padding: 10px 0; }
+        .meta { color: #666; font-size: 13px; }
+        a.app-link { display: inline-block; margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <h1>لیست فیلم‌ها</h1>
+    <p class="notice">
+        این صفحه به‌صورت کاملاً سمت-سرور توسط جنگو (View + Template) رندر شده و
+        مستقیم از دیتابیس خونده شده. تجربه‌ی کامل و آنی سایت (لایک، دیس‌لایک،
+        کامنت، افزودن به علاقه‌مندی‌ها) در فرانت‌اند جدا (پوشه‌ی frontend) با
+        جاوااسکریپت و از طریق API انجام می‌شه.
+    </p>
+
+    {% if movies %}
+        <ul>
+            {% for movie in movies %}
+                <li>
+                    <strong>{{ movie.title }}</strong> ({{ movie.release_year }}) - {{ movie.genre }}
+                    <div class="meta">
+                        👍 {{ movie.likes_count }} &nbsp; 👎 {{ movie.dislikes_count }}
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>هنوز فیلمی از پنل ادمین اضافه نشده.</p>
+    {% endif %}
+
+    <a class="app-link" href="../frontend/index.html">رفتن به نسخه‌ی کامل و تعاملی سایت &larr;</a>
+</body>
+</html>

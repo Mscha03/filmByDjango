@@ -1,0 +1,151 @@
+/* استایل مینیمال - تمرکز روی ساختار و خوانایی، نه ظاهر پیچیده */
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 16px;
+    background: #fafafa;
+    color: #222;
+    line-height: 1.6;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #333;
+    margin-bottom: 20px;
+}
+
+header a {
+    color: #222;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a {
+    margin-inline-start: 12px;
+    font-weight: normal;
+    color: #555;
+    font-size: 14px;
+}
+
+h1 { font-size: 22px; }
+h2 { font-size: 18px; }
+
+.card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+}
+
+.card a.title-link {
+    font-size: 17px;
+    font-weight: bold;
+    color: #1a1a1a;
+    text-decoration: none;
+}
+
+.card a.title-link:hover { text-decoration: underline; }
+
+.meta {
+    color: #666;
+    font-size: 13px;
+    margin: 4px 0 10px;
+}
+
+.reactions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+button {
+    cursor: pointer;
+    border: 1px solid #999;
+    background: #fff;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+button:hover { background: #f0f0f0; }
+
+button.active-like {
+    background: #d4f5d4;
+    border-color: #2e7d32;
+    color: #2e7d32;
+}
+
+button.active-dislike {
+    background: #fbd9d9;
+    border-color: #c62828;
+    color: #c62828;
+}
+
+button.favorite-btn.active {
+    background: #ffe9b3;
+    border-color: #b8860b;
+}
+
+.error-box {
+    background: #fbe1e1;
+    color: #a10000;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+.notice-box {
+    background: #e8f0fe;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+form.stacked {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 360px;
+}
+
+input, textarea {
+    padding: 8px 10px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.comment {
+    border-top: 1px solid #eee;
+    padding: 8px 0;
+}
+
+.comment .comment-meta {
+    font-size: 12px;
+    color: #888;
+}
+
+.poster {
+    max-width: 160px;
+    border-radius: 6px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 14px;
+    font-size: 14px;
+}
