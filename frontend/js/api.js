@@ -81,8 +81,13 @@ function escapeHtml(text) {
 
 /** یک کارت فیلم رو برای صفحات لیست/علاقه‌مندی‌ها رندر می‌کنه (کد مشترک). */
 function renderMovieCard(movie) {
+    const poster = movie.poster_url
+        ? `<img class="poster-thumb" src="${movie.poster_url}" alt="${escapeHtml(movie.title)}" loading="lazy">`
+        : `<div class="poster-fallback">🎬</div>`;
+
     return `
         <div class="card" id="movie-card-${movie.id}">
+            ${poster}
             <a class="title-link" href="movie.html?id=${movie.id}">${escapeHtml(movie.title)}</a>
             <div class="meta">${movie.release_year} · ${escapeHtml(movie.genre)}</div>
             <div class="reactions" data-movie-id="${movie.id}">
@@ -143,8 +148,8 @@ function renderNav() {
 
     if (isLoggedIn()) {
         nav.innerHTML = `
-            <a href="favorites.html">علاقه‌مندی‌های من</a>
-            <span>سلام ${getUsername()}</span>
+            <a href="favorites.html">☆ علاقه‌مندی‌های من</a>
+            <span class="hello">سلام ${escapeHtml(getUsername())}</span>
             <a href="#" id="logout-link">خروج</a>
         `;
         document.getElementById('logout-link').addEventListener('click', (e) => {

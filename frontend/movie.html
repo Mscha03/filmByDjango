@@ -2,41 +2,58 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>جزئیات فیلم</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { red: { DEFAULT: '#e50914', dark: '#b0060f' } },
+                    fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'] },
+                }
+            }
+        };
+    </script>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <header>
-        <a href="index.html">🎬 سایت معرفی فیلم‌ها</a>
-        <nav id="nav"></nav>
-    </header>
+<body class="font-sans">
+    <div class="container" style="max-width:800px;">
+        <header>
+            <a href="index.html" class="brand">🎬 سایت معرفی فیلم‌ها</a>
+            <nav id="nav"></nav>
+        </header>
 
-    <a class="back-link" href="index.html">&rarr; بازگشت به لیست فیلم‌ها</a>
-    <div id="error-box" class="error-box" style="display:none;"></div>
+        <a class="back-link" href="index.html">&rarr; بازگشت به لیست فیلم‌ها</a>
+        <div id="error-box" class="error-box" style="display:none;"></div>
 
-    <div id="movie-detail">
-        <img id="movie-poster" class="poster" style="display:none;" alt="پوستر فیلم">
-        <h1 id="movie-title"></h1>
-        <div class="meta" id="movie-meta"></div>
-        <p id="movie-description"></p>
+        <div id="movie-detail">
+            <img id="movie-poster" class="poster" style="display:none;" alt="پوستر فیلم">
+            <h1 id="movie-title"></h1>
+            <div class="meta" id="movie-meta"></div>
+            <p id="movie-description"></p>
 
-        <div class="reactions">
-            <button id="like-btn">👍 <span id="likes-count">0</span></button>
-            <button id="dislike-btn">👎 <span id="dislikes-count">0</span></button>
-            <button id="favorite-btn" class="favorite-btn">☆ افزودن به علاقه‌مندی‌ها</button>
+            <div class="reactions">
+                <button id="like-btn">👍 <span id="likes-count">0</span></button>
+                <button id="dislike-btn">👎 <span id="dislikes-count">0</span></button>
+                <button id="favorite-btn" class="favorite-btn">☆ افزودن به علاقه‌مندی‌ها</button>
+            </div>
+
+            <h2>کامنت‌ها</h2>
+            <div id="comment-login-notice" class="notice-box" style="display:none;">
+                برای ثبت کامنت باید <a href="login.html">وارد بشی</a>.
+            </div>
+            <form id="comment-form" class="stacked">
+                <textarea id="comment-text" rows="3" placeholder="نظرت رو درباره‌ی این فیلم بنویس..." required></textarea>
+                <div id="comment-error" class="error-box" style="display:none;"></div>
+                <button type="submit">ثبت کامنت</button>
+            </form>
+
+            <div id="comments-list"></div>
         </div>
-
-        <h2>کامنت‌ها</h2>
-        <div id="comment-login-notice" class="notice-box" style="display:none;">
-            برای ثبت کامنت باید <a href="login.html">وارد بشی</a>.
-        </div>
-        <form id="comment-form" class="stacked">
-            <textarea id="comment-text" rows="3" placeholder="نظرت رو درباره‌ی این فیلم بنویس..." required></textarea>
-            <div id="comment-error" class="error-box" style="display:none;"></div>
-            <button type="submit">ثبت کامنت</button>
-        </form>
-
-        <div id="comments-list"></div>
     </div>
 
     <script src="js/api.js"></script>
