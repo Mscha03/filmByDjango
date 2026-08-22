@@ -1,42 +1,81 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <title>لیست فیلم‌ها (نسخه‌ی سرور-رندر جنگو)</title>
-    <style>
-        body { font-family: Tahoma, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 16px; }
-        h1 { font-size: 20px; }
-        .notice { background: #fff3cd; padding: 10px 14px; border-radius: 6px; margin-bottom: 20px; font-size: 14px; }
-        ul { list-style: none; padding: 0; }
-        li { border-bottom: 1px solid #ddd; padding: 10px 0; }
-        .meta { color: #666; font-size: 13px; }
-        a.app-link { display: inline-block; margin-top: 16px; }
-    </style>
-</head>
-<body>
-    <h1>لیست فیلم‌ها</h1>
-    <p class="notice">
-        این صفحه به‌صورت کاملاً سمت-سرور توسط جنگو (View + Template) رندر شده و
-        مستقیم از دیتابیس خونده شده. تجربه‌ی کامل و آنی سایت (لایک، دیس‌لایک،
-        کامنت، افزودن به علاقه‌مندی‌ها) در فرانت‌اند جدا (پوشه‌ی frontend) با
-        جاوااسکریپت و از طریق API انجام می‌شه.
-    </p>
+{% extends "base.html" %}
+{% load static %}
+{% block title %}فیلم‌کده — لیست فیلم‌ها{% endblock %}
+{% block nav_home_active %}active{% endblock %}
+
+{% block content %}
+<section class="hero-cine">
+    <div class="container">
+        <h1 class="hero-title fade-in-up">دنیای فیلم‌ها را کشف کن</h1>
+        <p class="hero-subtitle fade-in-up" style="animation-delay:.1s">
+            بهترین فیلم‌ها را ببین، لایک کن، نظر بده و به لیست علاقه‌مندی‌هایت اضافه کن.
+        </p>
+        <div class="search-wrap fade-in-up" style="animation-delay:.18s">
+            <input type="text" id="movie-search" class="search-input" placeholder="جستجوی نام فیلم...">
+            <i class="bi bi-search search-icon"></i>
+        </div>
+    </div>
+</section>
+
+<section class="container pb-5">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="h5 mb-0 text-muted-cine">
+            <span id="movies-count">{{ movies|length }}</span> فیلم
+        </h2>
+    </div>
 
     {% if movies %}
-        <ul>
+        <div class="row g-4 stagger" id="movies-grid">
             {% for movie in movies %}
-                <li>
-                    <strong>{{ movie.title }}</strong> ({{ movie.release_year }}) - {{ movie.genre }}
-                    <div class="meta">
-                        👍 {{ movie.likes_count }} &nbsp; 👎 {{ movie.dislikes_count }}
+            <div class="col-6 col-md-4 col-lg-  3 movie-item" data-title="{{ movie.title|lower }}">
+                <a href="{% url 'movies:movie-detail' movie.id %}" class="text-decoration-none">
+                    <div class="movie-card">
+                        <div class="poster-wrap">
+                            {% if movie.poster_url %}
+                                <img
+                                        src="{{ movie.poster_url }}"
+                                        alt="{{ movie.title }}"
+                                        loading="lazy"
+                                        onerror="this.closest('.poster-wrap').innerHTML=
+                                            '<div class=&quot;poster-placeholder&quot;>' +
+                                                '<i class=&quot;bi bi-camera-reels&quot;></i>' +
+                                            '</div>'
+                                        ">
+                            {% else %}
+                                <div class="poster-placeholder"><i class="bi bi-camera-reels"></i></div>
+                            {% endif %}
+                            <div class="poster-overlay">
+                                <span class="badge-genre">{{ movie.genre }}</span>
+                            </div>
+                        </div>
+                        <div class="card-body-cine">
+                            <div class="movie-title mb-1">{{ movie.title }}</div>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="text-muted-cine small">{{ movie.release_year }}</span>
+                                <div class="d-flex gap-2">
+                                    <span class="reaction-pill"><i class="bi bi-hand-thumbs-up-fill"></i>{{ movie.likes_count }}</span>
+                                    <span class="reaction-pill"><i class="bi bi-hand-thumbs-down-fill"></i>{{ movie.dislikes_count }}</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                </li>
+                </a>
+            </div>
             {% endfor %}
-        </ul>
+        </div>
+        <div class="empty-state d-none" id="no-results-state">
+            <i class="bi bi-search"></i>
+            <p class="mt-3 mb-0">فیلمی با این نام پیدا نشد.</p>
+        </div>
     {% else %}
-        <p>هنوز فیلمی از پنل ادمین اضافه نشده.</p>
+        <div class="empty-state">
+            <i class="bi bi-film"></i>
+            <p class="mt-3 mb-0">هنوز فیلمی اضافه نشده. سری بعد سر بزن!</p>
+        </div>
     {% endif %}
+</section>
+{% endblock %}
 
-    <a class="app-link" href="../frontend/index.html">رفتن به نسخه‌ی کامل و تعاملی سایت &larr;</a>
-</body>
-</html>
+{% block extra_js %}
+<script src="{% static 'movies/js/home.js' %}"></script>
+{% endblock %}
