@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ movie.title }} — فیلم‌کده{% endblock %}
+
+{% block content %}
+<div class="container py-4" id="movie-detail-root" data-movie-id="{{ movie.id }}">
+
+    <a href="{% url 'movies:home' %}" class="btn btn-ghost btn-sm mb-4">
+        <i class="bi bi-arrow-right ms-1"></i> بازگشت به لیست فیلم‌ها
+    </a>
+
+    <div class="detail-hero p-3 p-md-4 fade-in-up">
+        <div class="row g-4">
+            <div class="col-12 col-md-4 col-lg-3">
+                <div class="detail-poster">
+                    {% if movie.poster_url %}
+                        <img src="{{ movie.poster_url }}" alt="{{ movie.title }}"
+                             onerror="this.parentElement.innerHTML='<div class=&quot;poster-placeholder&quot;><i class=&quot;bi bi-camera-reels&quot;></i></div>'">
+                    {% else %}
+                        <div class="poster-placeholder"><i class="bi bi-camera-reels"></i></div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-12 col-md-8 col-lg-9 d-flex flex-column">
+                <h1 class="fw-bold mb-2">{{ movie.title }}</h1>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <span class="meta-chip"><i class="bi bi-calendar3"></i> {{ movie.release_year }}</span>
+                    <span class="meta-chip"><i class="bi bi-bookmark-star"></i> {{ movie.genre }}</span>
+                    <span class="meta-chip"><i class="bi bi-camera-video"></i> {{ movie.director }}</span>
+                </div>
+
+                <p class="text-muted-cine mb-4" style="line-height: 2;">{{ movie.description }}</p>
+
+                <div class="d-flex flex-wrap gap-2 mt-auto" id="action-buttons">
+                    <button type="button" class="action-btn is-like {% if movie.user_reaction == 'like' %}active{% endif %}" id="like-btn">
+                        <i class="bi bi-hand-thumbs-up-fill"></i>
+                        <span id="likes-count">{{ movie.likes_count }}</span>
+                        <span class="d-none d-sm-inline">پسندیدم</span>
+                    </button>
+                    <button type="button" class="action-btn is-dislike {% if movie.user_reaction == 'dislike' %}active{% endif %}" id="dislike-btn">
+                        <i class="bi bi-hand-thumbs-down-fill"></i>
+                        <span id="dislikes-count">{{ movie.dislikes_count }}</span>
+                        <span class="d-none d-sm-inline">نپسندیدم</span>
+                    </button>
+                    <button type="button" class="action-btn is-fav {% if movie.is_favorited %}active{% endif %}" id="fav-btn">
+                        <i class="bi bi-star-fill" id="fav-icon"></i>
+                        <span id="fav-label">{% if movie.is_favorited %}در علاقه‌مندی‌ها{% else %}افزودن به علاقه‌مندی‌ها{% endif %}</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="divider-cine my-5">
+
+    <div class="row">
+        <div class="col-12 col-lg-8">
+            <h3 class="h5 fw-bold mb-3">
+                <i class="bi bi-chat-square-text ms-1"></i>
+                نظرات <span class="text-muted-cine" id="comments-count">({{ movie.comments|length }})</span>
+            </h3>
+
+            <form id="comment-form" class="mb-4">
+                <div class="d-flex gap-2 align-items-start">
+                    <textarea id="comment-text" class="form-control" rows="2"
+                              style="background:var(--c-surface); border:1.5px solid var(--c-border); color: var(--c-text);"
+                              placeholder="نظرت رو درباره‌ی این فیلم بنویس..." maxlength="1000" required></textarea>
+                    <button type="submit" class="btn btn-cine px-4" id="comment-submit-btn">
+                        <i class="bi bi-send"></i>
+                    </button>
+                </div>
+            </form>
+
+            <div id="comments-list" class="d-flex flex-column gap-3">
+                {% for comment in movie.comments %}
+                <div class="comment-item d-flex gap-3 fade-in-up">
+                    <div class="comment-avatar">{{ comment.username|first|upper }}</div>
+                    <div class="flex-grow-1">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="fw-semibold">{{ comment.username }}</span>
+                            <span class="text-muted-cine small">{{ comment.created_at|date:"Y/m/d H:i" }}</span>
+                        </div>
+                        <p class="mb-0 mt-1 text-muted-cine">{{ comment.text }}</p>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="empty-state py-4" id="no-comments-state">
+                    <i class="bi bi-chat-dots"></i>
+                    <p class="mt-2 mb-0">هنوز نظری ثبت نشده. اولین نفر باش!</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: نیاز به ورود -->
+<div class="modal fade" id="auth-required-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modal-content-cine text-center p-3">
+            <div class="modal-body py-4">
+                <div class="modal-lock-icon mb-3">
+                    <i class="bi bi-lock-fill"></i>
+                </div>
+                <h5 class="fw-bold mb-2">ورود به حساب کاربری لازم است</h5>
+                <p class="text-muted-cine mb-0">برای لایک، ثبت نظر یا افزودن به علاقه‌مندی‌ها، ابتدا باید وارد حساب کاربری خودت بشی.</p>
+            </div>
+            <div class="modal-footer border-0 justify-content-center pb-4">
+                <button type="button" class="btn btn-ghost px-4" data-bs-dismiss="modal">بی‌خیال</button>
+                <a href="#" id="modal-go-login" class="btn btn-cine px-4">رفتن به صفحه‌ی ورود</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'movies/js/detail.js' %}"></script>
+{% endblock %}
