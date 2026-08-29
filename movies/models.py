@@ -5,7 +5,6 @@
 from django.conf import settings
 from django.db import models
 
-
 class Movie(models.Model):
     title = models.CharField(max_length=200, verbose_name='نام فیلم')
     release_year = models.PositiveIntegerField(verbose_name='سال تولید')
@@ -20,8 +19,11 @@ class Movie(models.Model):
         verbose_name='خلاصه‌ی داستان کامل',
         help_text='توضیح کامل که فقط در صفحه‌ی جزئیات فیلم نشون داده می‌شه.',
     )
-    poster_url = models.URLField(
-        max_length=500, blank=True, verbose_name='لینک پوستر (اختیاری)'
+    poster = models.ImageField(
+        upload_to='posters/%Y/%m/',
+        blank=True,
+        null=True,
+        verbose_name='پوستر فیلم'
     )
     created_at = models.DateTimeField(auto_now_add=True)
 

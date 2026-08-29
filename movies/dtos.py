@@ -25,7 +25,7 @@ class MovieListItemDTO:
     title: str
     release_year: int
     genre: str
-    poster_url: str
+    poster: str
     likes_count: int
     dislikes_count: int
     user_reaction: Optional[str]  # 'like' | 'dislike' | None
@@ -40,7 +40,7 @@ class MovieDetailDTO:
     genre: str
     director: str
     description: str
-    poster_url: str
+    poster: str
     likes_count: int
     dislikes_count: int
     user_reaction: Optional[str]

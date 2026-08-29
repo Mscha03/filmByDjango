@@ -31,16 +31,16 @@
                 <a href="{% url 'movies:movie-detail' movie.id %}" class="text-decoration-none">
                     <div class="movie-card">
                         <div class="poster-wrap">
-                            {% if movie.poster_url %}
+                            {% if movie.poster %}
                                 <img
-                                        src="{{ movie.poster_url }}"
+                                        src="{{ movie.poster.url }}"
                                         alt="{{ movie.title }}"
                                         loading="lazy"
                                         onerror="this.closest('.poster-wrap').innerHTML=
-                                            '<div class=&quot;poster-placeholder&quot;>' +
-                                                '<i class=&quot;bi bi-camera-reels&quot;></i>' +
-                                            '</div>'
-                                        ">
+                    '<div class=&quot;poster-placeholder&quot;>' +
+                        '<i class=&quot;bi bi-camera-reels&quot;></i>' +
+                    '</div>'
+                ">
                             {% else %}
                                 <div class="poster-placeholder"><i class="bi bi-camera-reels"></i></div>
                             {% endif %}

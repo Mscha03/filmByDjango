@@ -13,8 +13,8 @@
         <div class="row g-4">
             <div class="col-12 col-md-4 col-lg-3">
                 <div class="detail-poster">
-                    {% if movie.poster_url %}
-                        <img src="{{ movie.poster_url }}" alt="{{ movie.title }}"
+                    {% if movie.poster %}
+                        <img src="{{ movie.poster.url }}" alt="{{ movie.title }}"
                              onerror="this.parentElement.innerHTML='<div class=&quot;poster-placeholder&quot;><i class=&quot;bi bi-camera-reels&quot;></i></div>'">
                     {% else %}
                         <div class="poster-placeholder"><i class="bi bi-camera-reels"></i></div>
